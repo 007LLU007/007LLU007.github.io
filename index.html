@@ -1,259 +1,290 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Danger Game - 危险游戏</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<meta name="description" content="LL 的独立游戏作品集 —— 丧尸校园：爆发日 / Danger Game。一个人，两款游戏，昼夜与恐惧。">
+<title>LL · 独立游戏作品集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <div class="logo">
-                <span class="logo-text">DANGER</span>
-                <span class="logo-text-accent">GAME</span>
-            </div>
-            <ul class="nav-links">
-                <li><a href="#home" class="nav-link">首页</a></li>
-                <li><a href="#about" class="nav-link">游戏介绍</a></li>
-                <li><a href="#controls" class="nav-link">操作说明</a></li>
-                <li><a href="#gallery" class="nav-link">截图画廊</a></li>
-                <li><a href="#download" class="nav-link download-btn">下载游戏</a></li>
-            </ul>
-            <div class="hamburger" id="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </nav>
 
-    <section id="home" class="hero">
-        <div class="video-container">
-            <video autoplay muted loop playsinline id="hero-video">
-                <source src="assets/trailer.mp4" type="video/mp4">
-            </video>
-            <div class="video-overlay"></div>
-            <div class="video-gradient"></div>
-        </div>
-        <div class="hero-content">
-            <div class="hero-title-wrapper">
-                <h1 class="hero-title">
-                    <span class="title-part title-part-1">DANGER</span>
-                    <br>
-                    <span class="title-part title-part-2">GAME</span>
-                </h1>
-                <div class="title-glow"></div>
-            </div>
-            <p class="hero-subtitle">危险即将来临，你准备好了吗？</p>
-            <div class="hero-buttons">
-                <a href="#download" class="btn btn-primary">立即下载</a>
-                <a href="#about" class="btn btn-secondary">了解更多</a>
-            </div>
-            <div class="scroll-indicator">
-                <span>向下滚动</span>
-                <div class="scroll-arrow"></div>
-            </div>
-        </div>
-    </section>
+<!-- 进度条 -->
+<div class="scroll-progress" id="scrollProgress"></div>
+<!-- 自定义光标 -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
 
-    <section id="about" class="about">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">游戏介绍</h2>
-                <div class="section-divider"></div>
-            </div>
-            <div class="about-content">
-                <div class="about-text">
-                    <p class="about-paragraph">
-                        欢迎来到《Danger Game》！这是一款令人毛骨悚然的找异常游戏。支持中英文，你将扮演一名宿管，负责确保宿舍的安全。
-                    </p>
-                    <p class="about-paragraph">
-                        你的任务是仔细检查每个房间，寻找任何不对劲的地方。如果发现异常，必须留在原来的床睡觉；如果一切正常，则前往对面房间睡觉。每一个决定都可能关乎生死！
-                    </p>
-                </div>
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon">🔍</div>
-                        <h3 class="feature-title">寻找异常</h3>
-                        <p class="feature-desc">仔细观察每个细节，发现隐藏的异常</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🛏️</div>
-                        <h3 class="feature-title">生死抉择</h3>
-                        <p class="feature-desc">发现异常留原床，正常则去对面房间</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🚪</div>
-                        <h3 class="feature-title">随机布局</h3>
-                        <p class="feature-desc">异常关卡的布局可能与正常关卡不同</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">📊</div>
-                        <h3 class="feature-title">关卡递进</h3>
-                        <p class="feature-desc">过关后门牌号增加，难度逐渐提升</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- 顶部导航 -->
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#top" data-cursor="link"><span class="nav-logo-mark">L</span><span>L<span class="accent">.</span>GAMES</span></a>
+  <nav class="nav-links">
+    <a href="#works" data-cursor="link">作品</a>
+    <a href="#craft" data-cursor="link">交互实验室</a>
+    <a href="#about" data-cursor="link">关于</a>
+  </nav>
+  <a href="#contact" class="nav-cta" data-cursor="link">GET IN TOUCH <span>↗</span></a>
+  <button class="nav-burger" id="navBurger" aria-label="菜单"><span></span><span></span></button>
+</header>
 
-    <section id="controls" class="controls">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">操作说明</h2>
-                <div class="section-divider"></div>
-            </div>
-            <div class="controls-grid">
-                <div class="control-item">
-                    <div class="control-key">W</div>
-                    <div class="control-key">A</div>
-                    <div class="control-key">S</div>
-                    <div class="control-key">D</div>
-                    <span class="control-desc">移动</span>
-                </div>
-                <div class="control-item">
-                    <div class="control-key">🖱️</div>
-                    <span class="control-desc">视角</span>
-                </div>
-                <div class="control-item">
-                    <div class="control-key">Shift</div>
-                    <span class="control-desc">奔跑</span>
-                </div>
-                <div class="control-item">
-                    <div class="control-key">F</div>
-                    <span class="control-desc">互动</span>
-                </div>
-            </div>
-            <div class="notes-box">
-                <h3 class="notes-title">⚠️ 注意事项</h3>
-                <ul class="notes-list">
-                    <li>异常关卡的布局可能与正常关卡不同</li>
-                    <li>如果睡错床，将重置关卡</li>
-                    <li>如果过关门牌号会加1</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <section id="gallery" class="gallery">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">游戏截图</h2>
-                <div class="section-divider"></div>
-            </div>
-            <div class="gallery-grid" id="gallery-grid">
-                <div class="gallery-item" data-index="0">
-                    <img src="assets/screenshot-1.png" alt="游戏截图 1">
-                    <div class="gallery-overlay">
-                        <span class="gallery-number">01</span>
-                    </div>
-                </div>
-                <div class="gallery-item" data-index="1">
-                    <img src="assets/screenshot-2.png" alt="游戏截图 2">
-                    <div class="gallery-overlay">
-                        <span class="gallery-number">02</span>
-                    </div>
-                </div>
-                <div class="gallery-item" data-index="2">
-                    <img src="assets/screenshot-3.png" alt="游戏截图 3">
-                    <div class="gallery-overlay">
-                        <span class="gallery-number">03</span>
-                    </div>
-                </div>
-                <div class="gallery-item" data-index="3">
-                    <img src="assets/screenshot-4.png" alt="游戏截图 4">
-                    <div class="gallery-overlay">
-                        <span class="gallery-number">04</span>
-                    </div>
-                </div>
-                <div class="gallery-item" data-index="4">
-                    <img src="assets/screenshot-5.png" alt="游戏截图 5">
-                    <div class="gallery-overlay">
-                        <span class="gallery-number">05</span>
-                    </div>
-                </div>
-                <div class="gallery-item" data-index="5">
-                    <img src="assets/screenshot-6.png" alt="游戏截图 6">
-                    <div class="gallery-overlay">
-                        <span class="gallery-number">06</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="download" class="download">
-        <div class="container">
-            <div class="download-content">
-                <div class="download-text">
-                    <h2 class="download-title">准备好迎接挑战了吗？</h2>
-                    <p class="download-desc">立即下载《Danger Game》，开启你的冒险之旅！</p>
-                    <div class="download-info">
-                        <div class="info-item">
-                            <span class="info-icon">📁</span>
-                            <span class="info-text">大小: 2.5 GB</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-icon">🎮</span>
-                            <span class="info-text">支持平台: Windows</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-icon">⭐</span>
-                            <span class="info-text">评分: 4.9/5</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="download-buttons">
-                    <a href="DangerGame.zip" download class="download-btn-main" id="direct-download-btn">
-                        <span class="btn-icon">⬇️</span>
-                        <span class="btn-text">直接下载游戏</span>
-                        <span class="btn-badge">免费</span>
-                    </a>
-                    <a href="https://pan.quark.cn/s/1107c23b0ba6" class="download-btn-secondary" target="_blank" rel="noopener noreferrer" id="quark-btn">
-                        <span class="btn-icon">🔮</span>
-                        <span class="btn-text">夸克网盘下载</span>
-                        <span class="btn-badge">推荐</span>
-                    </a>
-                    <a href="https://cloud.189.cn/t/3eumauyaUN7b" class="download-btn-secondary" target="_blank" rel="noopener noreferrer" id="tianyi-btn">
-                        <span class="btn-icon">☁️</span>
-                        <span class="btn-text">天翼云盘下载</span>
-                        <span class="btn-badge">备用</span>
-                    </a>
-                    <p class="download-note">天翼云盘访问码：<span class="access-code">ug4d</span></p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">
-                    <span class="logo-text">DANGER</span>
-                    <span class="logo-text-accent">GAME</span>
-                </div>
-                <p class="footer-copyright">© 2026 Danger Game. All rights reserved.</p>
-                <div class="footer-links">
-                    <a href="#home">首页</a>
-                    <a href="#about">游戏介绍</a>
-                    <a href="#gallery">截图画廊</a>
-                    <a href="#download">下载</a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <div class="lightbox" id="lightbox">
-        <div class="lightbox-content">
-            <img id="lightbox-img" src="" alt="全屏图片">
-        </div>
-        <button class="lightbox-close" id="lightbox-close">×</button>
-        <button class="lightbox-prev" id="lightbox-prev">‹</button>
-        <button class="lightbox-next" id="lightbox-next">›</button>
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-split">
+    <div class="hero-half hero-half-z">
+      <img src="assets/z-hero.webp" alt="丧尸校园：爆发日" class="hero-img" data-parallax="0.12">
+      <div class="hero-half-shade"></div>
     </div>
+    <div class="hero-half hero-half-d">
+      <img src="assets/d-shot4.webp" alt="Danger Game" class="hero-img" data-parallax="0.12">
+      <div class="hero-half-shade"></div>
+    </div>
+  </div>
+  <div class="hero-grain"></div>
+  <div class="hero-content">
+    <div class="hero-kicker"><span class="kicker-line"></span> INDIE GAME DEVELOPER · GUANGZHOU</div>
+    <h1 class="hero-title">
+      <span class="hero-title-line reveal-line"><span>MADE</span></span>
+      <span class="hero-title-line reveal-line"><span>IN THE <em>DARK</em></span></span>
+    </h1>
+    <p class="hero-desc">两款游戏，两种活下去的方式。<br>一个是放学后的校园，一个是看不到尽头的走廊。</p>
+    <div class="hero-actions">
+      <a href="#works" class="btn-press" data-cursor="link"><span>探索作品</span><b>↓</b></a>
+      <a href="#craft" class="btn-ghost" data-cursor="link">看看交互实验室 <span>↗</span></a>
+    </div>
+  </div>
+  <div class="hero-cursor-hint" id="cursorHint">移动鼠标，感受波纹 <span>◎</span></div>
+  <div class="hero-scroll"><span></span></div>
+</section>
 
-    <script src="script.js"></script>
+<!-- ============ 数字滚动 ============ -->
+<section class="stats-strip">
+  <div class="stat"><b class="counter" data-count="2">0</b><span>款独立游戏</span></div>
+  <div class="stat"><b class="counter" data-count="12">0</b><span>种高级交互</span></div>
+  <div class="stat"><b class="counter" data-count="8">0</b><span>个场景地图</span></div>
+  <div class="stat"><b class="counter" data-count="100" data-suffix="%">0</b><span>一个人开发</span></div>
+</section>
+
+<!-- ============ 作品 ============ -->
+<section class="works" id="works">
+  <div class="section-head">
+    <div class="section-index">01 / SELECTED WORKS</div>
+    <h2 class="section-title" data-split>SELECTED <em>WORKS</em></h2>
+    <p class="section-sub">两款完全不同气质的作品，都是一个人从零做到上线。</p>
+  </div>
+
+  <!-- 游戏一：丧尸校园 -->
+  <article class="work work-z" id="work-zombie">
+    <div class="work-visual">
+      <div class="stack" id="zStack" data-cursor="drag">
+        <div class="stack-card" data-i="0"><img src="assets/z-hero.webp" alt="丧尸校园宣传图" loading="lazy"></div>
+        <div class="stack-card" data-i="1"><img src="assets/z-shot1.webp" alt="操场与丧尸" loading="lazy"></div>
+        <div class="stack-card" data-i="2"><img src="assets/z-shot2.webp" alt="校园场景" loading="lazy"></div>
+        <div class="stack-card" data-i="3"><img src="assets/z-poster.webp" alt="竖版海报" loading="lazy"></div>
+      </div>
+      <div class="stack-hint">← 拖动切换 →</div>
+      <div class="work-badges">
+        <span>GODOT 4.7</span><span>PC + MOBILE</span><span>2026</span>
+      </div>
+    </div>
+    <div class="work-info">
+      <div class="work-no">01</div>
+      <h3 class="work-title">丧尸校园<span>：爆发日</span></h3>
+      <div class="work-en">CAMPUS ZOMBIE OUTBREAK</div>
+      <p class="work-lead">熟悉的校园变成了死地。搜刮、守夜、撑到天亮——活下去，就是眼下唯一的事。</p>
+      <div class="feature-list">
+        <div class="feature"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span>昼夜天气 · 手电 / 油灯 / 雨夜，天黑真的看不清</span></div>
+        <div class="feature"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span>拳 / 棍 / 枪三种打法，手雷与陷阱自己捡</span></div>
+        <div class="feature"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span>饥饿与口渴拖慢你 · 床是存档点 · 种菜养狗带同伴</span></div>
+      </div>
+      <div class="work-tags"><span>横版</span><span>生存</span><span>剧情</span><span>像素手绘</span></div>
+      <div class="work-bottom">
+        <a href="https://tap.cn/liIbBdIyH" target="_blank" rel="noopener" class="tap-btn tap-btn-z" data-cursor="link"><span class="tap-icon"> tap</span> 前往 TapTap <b>↗</b></a>
+        <button class="like-btn" data-like="z" data-cursor="link" aria-label="点赞">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-9.5-9.2C.8 8.6 2.3 5 6 5c2.2 0 3.6 1.2 4.4 2.4C11.2 6.2 12.6 5 15 5c3.5 0 5 3.5 3.5 6.8C19.5 16.3 12 21 12 21z"/></svg><span data-like-count="z">0</span>
+        </button>
+      </div>
+    </div>
+  </article>
+
+  <!-- 游戏二：Danger Game -->
+  <article class="work work-d" id="work-danger">
+    <div class="work-visual">
+      <div class="flip-card" id="dFlip" data-cursor="flip">
+        <div class="flip-inner">
+          <div class="flip-front"><img src="assets/d-hero.webp" alt="Danger Game 宣传图" loading="lazy"><div class="flip-label">点击翻面 · SEE THE DARK</div></div>
+          <div class="flip-back">
+            <div class="flip-back-kicker">SURVIVE THE UNKNOWN</div>
+            <h4>别停下来。<br>停下来就会死。</h4>
+            <p>第一人称 3D 恐怖生存。昏黄的走廊、看不到的尽头，每一步都可能是最后一步。</p>
+            <div class="flip-back-tags">3D · HORROR · SURVIVAL · PC / MOBILE</div>
+          </div>
+        </div>
+      </div>
+      <div class="liquid-wrap">
+        <div class="liquid-label"><span>浸入黑暗</span><span id="liquidPct">50%</span></div>
+        <div class="liquid-slider" id="liquidSlider"><div class="liquid-fill" id="liquidFill"></div><div class="liquid-thumb" id="liquidThumb"></div></div>
+      </div>
+    </div>
+    <div class="work-info">
+      <div class="work-no">02</div>
+      <h3 class="work-title">Danger <span>Game</span></h3>
+      <div class="work-en danger-en">DANGER GAME · 危险游戏</div>
+      <p class="work-lead">一条昏黄的老走廊，一扇不该打开的门。你听见的脚步声，可能不是自己的。</p>
+      <div class="feature-list danger-features">
+        <div class="feature"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span>第一人称探索 · 真实光照与阴影压迫感</span></div>
+        <div class="feature"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span>移动端触摸适配 · 摇杆 / 跑 / 跳 / 交互</span></div>
+        <div class="feature"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span>PC + 安卓双端发布 · Godot 4.7 Vulkan</span></div>
+      </div>
+      <div class="work-tags"><span>3D</span><span>恐怖</span><span>探索</span><span>独立游戏</span></div>
+      <div class="work-bottom">
+        <a href="https://tap.cn/laYJ8NTDX" target="_blank" rel="noopener" class="tap-btn tap-btn-d" data-cursor="link"><span class="tap-icon"> tap</span> 前往 TapTap <b>↗</b></a>
+        <button class="like-btn" data-like="d" data-cursor="link" aria-label="点赞">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-9.5-9.2C.8 8.6 2.3 5 6 5c2.2 0 3.6 1.2 4.4 2.4C11.2 6.2 12.6 5 15 5c3.5 0 5 3.5 3.5 6.8C19.5 16.3 12 21 12 21z"/></svg><span data-like-count="d">0</span>
+        </button>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ 交互实验室 ============ -->
+<section class="craft" id="craft">
+  <div class="section-head craft-head">
+    <div class="section-index">02 / INTERACTION LAB</div>
+    <h2 class="section-title" data-split>12 个 <em>高级交互</em></h2>
+    <p class="section-sub">把网页当游戏做。下面每一个卡片都可以点、可以拖、可以玩。</p>
+    <div class="elastic-toggle">
+      <span class="et-label">LIGHT</span>
+      <button class="et-switch" id="labTheme" aria-label="切换实验室明暗"><span class="et-knob"></span></button>
+      <span class="et-label">DARK</span>
+    </div>
+  </div>
+
+  <div class="craft-grid" id="craftGrid">
+    <!-- 01 按压回弹 -->
+    <button class="icard" data-cursor="press" id="icard-press">
+      <div class="icard-no">01</div><div class="icard-title">按压回弹</div>
+      <div class="icard-stage"><div class="press-demo"><span>PRESS ME</span></div></div>
+      <div class="icard-foot">按下去，会弹回来 →</div>
+    </button>
+    <!-- 02 弹性开关 -->
+    <button class="icard" data-cursor="toggle" id="icard-toggle">
+      <div class="icard-no">02</div><div class="icard-title">弹性开关</div>
+      <div class="icard-stage"><div class="big-switch" id="bigSwitch"><span></span></div></div>
+      <div class="icard-foot">拨一下，带弹簧手感 →</div>
+    </button>
+    <!-- 03 波纹跟手 -->
+    <button class="icard" data-cursor="ripple" id="icard-ripple">
+      <div class="icard-no">03</div><div class="icard-title">波纹跟手</div>
+      <div class="icard-stage ripple-stage" id="rippleStage"><div class="ripple-core">MOVE</div></div>
+      <div class="icard-foot">移动鼠标，涟漪跟着你 →</div>
+    </button>
+    <!-- 04 点赞炸一下 -->
+    <button class="icard" data-cursor="like" id="icard-like">
+      <div class="icard-no">04</div><div class="icard-title">点赞炸一下</div>
+      <div class="icard-stage"><div class="boom-btn" id="boomBtn"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-9.5-9.2C.8 8.6 2.3 5 6 5c2.2 0 3.6 1.2 4.4 2.4C11.2 6.2 12.6 5 15 5c3.5 0 5 3.5 3.5 6.8C19.5 16.3 12 21 12 21z"/></svg></div></div>
+      <div class="icard-foot">点一下，粒子炸开 →</div>
+    </button>
+    <!-- 05 勾选画出来 -->
+    <button class="icard" data-cursor="check" id="icard-check">
+      <div class="icard-no">05</div><div class="icard-title">勾选画出来</div>
+      <div class="icard-stage"><div class="check-demo" id="checkDemo"><svg viewBox="0 0 48 48"><path d="M10 25l8 8L39 12"/></svg><span>完成 ✓</span></div></div>
+      <div class="icard-foot">一笔一笔描出来 →</div>
+    </button>
+    <!-- 06 液态滑块 -->
+    <button class="icard" data-cursor="drag" id="icard-liquid">
+      <div class="icard-no">06</div><div class="icard-title">液态滑块</div>
+      <div class="icard-stage"><div class="mini-liquid" id="miniLiquid"><span></span></div></div>
+      <div class="icard-foot">拖一拖，像水一样 →</div>
+    </button>
+    <!-- 07 数字滚动 -->
+    <button class="icard" data-cursor="count" id="icard-count">
+      <div class="icard-no">07</div><div class="icard-title">数字滚动</div>
+      <div class="icard-stage"><div class="roll-num" id="rollNum">0000</div></div>
+      <div class="icard-foot">点一下，数字往上跑 →</div>
+    </button>
+    <!-- 08 骨架屏 -->
+    <button class="icard" data-cursor="skeleton" id="icard-skeleton">
+      <div class="icard-no">08</div><div class="icard-title">骨架屏</div>
+      <div class="icard-stage"><div class="skeleton-box" id="skeletonBox"><img src="assets/z-shot1.webp" alt="加载示例" loading="lazy"><div class="skeleton-shimmer"></div></div></div>
+      <div class="icard-foot">先骨架，再慢慢显影 →</div>
+    </button>
+    <!-- 09 卡片翻面 -->
+    <button class="icard" data-cursor="flip" id="icard-flip">
+      <div class="icard-no">09</div><div class="icard-title">卡片翻面</div>
+      <div class="icard-stage"><div class="mini-flip" id="miniFlip"><div class="mf-inner"><div class="mf-front">FLIP</div><div class="mf-back">ME</div></div></div></div>
+      <div class="icard-foot">翻过来，是另一面 →</div>
+    </button>
+    <!-- 10 logo变叉 -->
+    <button class="icard" data-cursor="morph" id="icard-morph">
+      <div class="icard-no">10</div><div class="icard-title">LOGO 变叉</div>
+      <div class="icard-stage"><div class="morph-mark" id="morphMark"><span></span><span></span><span></span></div></div>
+      <div class="icard-foot">点一下，形随机变 →</div>
+    </button>
+    <!-- 11 卡片堆叠 -->
+    <button class="icard" data-cursor="stack" id="icard-stack">
+      <div class="icard-no">11</div><div class="icard-title">卡片堆叠</div>
+      <div class="icard-stage"><div class="mini-stack" id="miniStack"><i></i><i></i><i></i></div></div>
+      <div class="icard-foot">点一下，洗牌重排 →</div>
+    </button>
+    <!-- 12 底部抽屉 -->
+    <button class="icard" data-cursor="drawer" id="icard-drawer">
+      <div class="icard-no">12</div><div class="icard-title">底部抽屉</div>
+      <div class="icard-stage"><div class="drawer-demo" id="drawerDemo"><div class="dd-handle"></div><div class="dd-line"></div><div class="dd-line short"></div></div></div>
+      <div class="icard-foot">点一下，抽屉滑上来 →</div>
+    </button>
+  </div>
+</section>
+
+<!-- ============ 关于 ============ -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-left">
+      <div class="section-index">03 / ABOUT THE MAKER</div>
+      <h2 class="section-title reveal-up">ONE PERSON.<br><em>TWO WORLDS.</em></h2>
+    </div>
+    <div class="about-right">
+      <p>你好，我是 <b>LL</b>。一个在广州南沙做独立游戏的人。</p>
+      <p>程序、素材、玩法设计，全部自己来。用 Godot 一点点搭起两个完全不同的世界：一个有放学后的校园和丧尸，一条有昏黄灯光和脚步声的走廊。</p>
+      <p>我喜欢把细节做到位——雨夜的手电光、背包里的每一格、一个按钮按下去的手感。游戏是给玩家玩的，但做游戏的每一秒也是给自己的。</p>
+      <div class="about-sig">LL <span>·</span> 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 底部 CTA ============ -->
+<section class="contact" id="contact">
+  <div class="contact-glow"></div>
+  <div class="contact-inner">
+    <div class="contact-kicker">YOUR NEXT FAVORITE INDIE GAME IS HERE</div>
+    <h2 class="contact-title">去 <em>TapTap</em><br>把我带回家</h2>
+    <div class="contact-btns">
+      <a href="https://tap.cn/liIbBdIyH" target="_blank" rel="noopener" class="contact-btn contact-btn-z" data-cursor="link">
+        <img src="assets/z-shot1.webp" alt="" loading="lazy"><span><small>01 · 横版生存</small><b>丧尸校园：爆发日</b><i>TapTap ↗</i></span>
+      </a>
+      <a href="https://tap.cn/laYJ8NTDX" target="_blank" rel="noopener" class="contact-btn contact-btn-d" data-cursor="link">
+        <img src="assets/d-shot4.webp" alt="" loading="lazy"><span><small>02 · 3D 恐怖</small><b>Danger Game</b><i>TapTap ↗</i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <span>© 2026 LL · INDEPENDENT GAME DEVELOPER</span>
+  <span>MADE WITH GODOT &amp; A LOT OF COFFEE ☕</span>
+  <a href="#top" data-cursor="link">BACK TO TOP ↑</a>
+</footer>
+
+<!-- 底部抽屉 -->
+<div class="sheet-backdrop" id="sheetBackdrop"></div>
+<div class="bottom-sheet" id="bottomSheet">
+  <div class="sheet-handle"></div>
+  <div class="sheet-content" id="sheetContent"></div>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
