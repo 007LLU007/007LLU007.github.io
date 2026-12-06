@@ -95,7 +95,7 @@ button{font-family:inherit;border:none;background:none;color:inherit;cursor:poin
 .game-section{max-width:1400px;margin:0 auto;padding:110px clamp(20px,6vw,90px) 40px;position:relative}
 .game-section::before{content:'';position:absolute;left:clamp(20px,6vw,90px);right:clamp(20px,6vw,90px);top:0;height:1px;background:var(--line)}
 .gs-head{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);margin-bottom:60px;align-items:start}
-.gs-title{font:700 clamp(40px,5.5vw,78px)/1.1 var(--font-body);letter-spacing:-.04em;margin-bottom:12px}
+.gs-title{font:700 clamp(36px,4.6vw,66px)/1.15 var(--font-body);letter-spacing:-.03em;margin-bottom:12px;white-space:nowrap}
 .gs-title span{color:var(--accent);margin-right:.12em}
 .game-danger .gs-title span{color:var(--danger);margin-right:.12em}
 .gs-en{font:500 11px var(--font-display);letter-spacing:.22em;color:var(--ink-dim)}
@@ -201,6 +201,7 @@ button{font-family:inherit;border:none;background:none;color:inherit;cursor:poin
   .hero-title{font-size:clamp(50px,13vw,80px)}
   .hero-game{min-width:100%}
   .game-section{padding:70px 20px 20px}
+  .gs-title{white-space:normal}
   .game-section::before{left:20px;right:20px}
   .gallery-2,.gallery-3,.gallery-4{grid-template-columns:1fr 1fr}
   .gs-hero img{aspect-ratio:4/3}
